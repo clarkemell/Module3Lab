@@ -1,0 +1,32 @@
+mysql> show grants for 'tournament_admon'@'localhost';
++---------------------------------------------------------------------------------------------+
+| Grants for tournament_admon@localhost                                                       |
++---------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `tournament_admon`@`localhost`                                        |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `circuit_break`.* TO `tournament_admon`@`localhost` |
++---------------------------------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> alther user 'broadcast_crew'@'localhost' password expire;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'alther user 'broadcast_crew'@'localhost' password expire' at line 1
+mysql> alter user 'broadcast_crew'@'localhost' password expire;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> alter user 'tournament_admon'@'localhost' password expire;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> create user 'prize_auditor'@'localhost' identified by 'ITEC1465database';
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> grant select on circuit_break.* to 'prize_auditor'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> show grants for 'prize_auditor'@'localhost';
++------------------------------------------------------------------+
+| Grants for prize_auditor@localhost                               |
++------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `prize_auditor`@`localhost`                |
+| GRANT SELECT ON `circuit_break`.* TO `prize_auditor`@`localhost` |
++------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+

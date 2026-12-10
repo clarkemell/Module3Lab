@@ -1,0 +1,347 @@
+mysql> source Module9_setup.sql
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+Query OK, 1 row affected (0.01 sec)
+
+Database changed
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> use circuit_break
+Database changed
+mysql> show tables;
++-------------------------+
+| Tables_in_circuit_break |
++-------------------------+
+| Player                  |
++-------------------------+
+1 row in set (0.00 sec)
+
+mysql> create user 'broadcast_crew'@'localhost' identified by 'ITEC1465database';
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create user 'tournament_admon'@'localhost' indentified by 'ITECH1465database';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'indentified by 'ITECH1465database'' at line 1
+mysql> create user 'tournament_admon'@'localhost' indentified by 'ITECH1465database';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'indentified by 'ITECH1465database'' at line 1
+mysql> create user 'tournament_admon'@'localhost' identified by 'ITECH1465database';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> create user 'volunteer_helper'@'localhost' identified by 'ITECH1465database';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> grant all privileges on circuit_break.* to 'broadcast_crea'@'localhost';
+ERROR 1410 (42000): You are not allowed to create a user with GRANT
+mysql> grant all privileges on circuit_break.* to 'broadcast_crew'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> grant select on circuit_creak.* to volunteer_helper'@'localhost';
+    '> ;
+    '> grant select on circuit_creak.* to volunteer_helper'@'localhost';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ''@'localhost';
+;
+grant select on circuit_creak.* to volunteer_helper'@'localhost' at line 1
+mysql> grant select on circuit_creak.* to volunteer_helper'@'localhost';
+;
+grant select on circuit_break.* to volunteer_helper'@'localhost';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ''@'localhost';
+;
+grant select on circuit_break.* to volunteer_helper'@'localhost' at line 1
+mysql> grant select on circuit_creak.* to volunteer_helper'@'localhost';
+;
+grant select on circuit_break.* to 'volunteer_helper'@'localhost';
+    '> ;
+    '> ;
+    '> grant select on circuit_creak.* to volunteer_helper'@'localhost';
+;
+grant select on circuit_break.* to 'volunteer_helper'@'localhost';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ''@'localhost';
+;
+grant select on circuit_break.* to 'volunteer_helper'@'localhos' at line 1
+ERROR: 
+No query specified
+
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> grant select on circuit_break.* to 'volunteer_helper'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> grant select, update, insert, delete on circuit_break.* to 'tournament_admon'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> show tables;
++-------------------------+
+| Tables_in_circuit_break |
++-------------------------+
+| Player                  |
++-------------------------+
+1 row in set (0.00 sec)
+
+mysql> show grants;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Grants for root@localhost                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, SHUTDOWN, PROCESS, FILE, REFERENCES, INDEX, ALTER, SHOW DATABASES, SUPER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, REPLICATION SLAVE, REPLICATION CLIENT, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, CREATE TABLESPACE, CREATE ROLE, DROP ROLE ON *.* TO `root`@`localhost` WITH GRANT OPTION                                                                                                                                                                                                                                                                                                                                                                                     |
+| GRANT APPLICATION_PASSWORD_ADMIN,AUDIT_ABORT_EXEMPT,AUDIT_ADMIN,AUTHENTICATION_POLICY_ADMIN,BACKUP_ADMIN,BINLOG_ADMIN,BINLOG_ENCRYPTION_ADMIN,CLONE_ADMIN,CONNECTION_ADMIN,ENCRYPTION_KEY_ADMIN,FIREWALL_EXEMPT,FLUSH_OPTIMIZER_COSTS,FLUSH_STATUS,FLUSH_TABLES,FLUSH_USER_RESOURCES,GROUP_REPLICATION_ADMIN,GROUP_REPLICATION_STREAM,INNODB_REDO_LOG_ARCHIVE,INNODB_REDO_LOG_ENABLE,PASSWORDLESS_USER_ADMIN,PERSIST_RO_VARIABLES_ADMIN,REPLICATION_APPLIER,REPLICATION_SLAVE_ADMIN,RESOURCE_GROUP_ADMIN,RESOURCE_GROUP_USER,ROLE_ADMIN,SENSITIVE_VARIABLES_OBSERVER,SERVICE_CONNECTION_ADMIN,SESSION_VARIABLES_ADMIN,SET_USER_ID,SHOW_ROUTINE,SYSTEM_USER,SYSTEM_VARIABLES_ADMIN,TABLE_ENCRYPTION_ADMIN,TELEMETRY_LOG_ADMIN,XA_RECOVER_ADMIN ON *.* TO `root`@`localhost` WITH GRANT OPTION |
+| GRANT PROXY ON ``@`` TO `root`@`localhost` WITH GRANT OPTION                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+3 rows in set (0.00 sec)
+
+mysql> show grants for 'broadcast_crew'@'localhost';
++---------------------------------------------------------------------------+
+| Grants for broadcast_crew@localhost                                       |
++---------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `broadcast_crew`@`localhost`                        |
+| GRANT ALL PRIVILEGES ON `circuit_break`.* TO `broadcast_crew`@`localhost` |
++---------------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT User, Host FROM mysql.user WHERE User IN ('broadcast_crew', 'tournament_admin', 'volunteer_helper');
++------------------+-----------+
+| User             | Host      |
++------------------+-----------+
+| broadcast_crew   | localhost |
+| volunteer_helper | localhost |
++------------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> SHOW GRANTS FOR 'tournament_admin'@'localhost';
+ERROR 1141 (42000): There is no such grant defined for user 'tournament_admin' on host 'localhost'
+mysql> SHOW GRANTS FOR 'tournament_admon'@'localhost';
++---------------------------------------------------------------------------------------------+
+| Grants for tournament_admon@localhost                                                       |
++---------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `tournament_admon`@`localhost`                                        |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `circuit_break`.* TO `tournament_admon`@`localhost` |
++---------------------------------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> SHOW GRANTS FOR 'volunteer_helper'@'localhost';
++---------------------------------------------------------------------+
+| Grants for volunteer_helper@localhost                               |
++---------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `volunteer_helper`@`localhost`                |
+| GRANT SELECT ON `circuit_break`.* TO `volunteer_helper`@`localhost` |
++---------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> revoke all privileges, grant option from 'broadcast_crew'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> grant select on circuit_break.* to 'broadcast_crew'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> show grants for 'broadcast_crew'@'localhost';
++-------------------------------------------------------------------+
+| Grants for broadcast_crew@localhost                               |
++-------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `broadcast_crew`@`localhost`                |
+| GRANT SELECT ON `circuit_break`.* TO `broadcast_crew`@`localhost` |
++-------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> alter user 'volunteer_helper'@localhost' password expire;
+    '> 
+    '> ;
+    '> alter user 'volunteer_helper'@'localhost' password expire;
+    '> ;
+    '> ALTER USER 'volunteer_helper'@'localhost' PASSWORD EXPIRE;
+    '> 
+    '> select * from player;
+    '> exit
+    '> ^C
+mysql> alter user 'volunteer_helper'@'localhost' password expire;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT User, Host, plugin, password_expired, account_locked FROM mysql.user WHERE User IN ('broadcast_crew', 'tournament_admin', 'volunteer_helper');
++------------------+-----------+-----------------------+------------------+----------------+
+| User             | Host      | plugin                | password_expired | account_locked |
++------------------+-----------+-----------------------+------------------+----------------+
+| broadcast_crew   | localhost | caching_sha2_password | N                | N              |
+| volunteer_helper | localhost | caching_sha2_password | Y                | N              |
++------------------+-----------+-----------------------+------------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT GRANTEE, PRIVILEGE_TYPE FROM information_schema.SCHEMA_PRIVILEGES WHERE TABLE_SCHEMA = 'circuit_break' ORDER BY GRANTEE;
++--------------------------------+----------------+
+| GRANTEE                        | PRIVILEGE_TYPE |
++--------------------------------+----------------+
+| 'broadcast_crew'@'localhost'   | SELECT         |
+| 'tournament_admon'@'localhost' | SELECT         |
+| 'tournament_admon'@'localhost' | INSERT         |
+| 'tournament_admon'@'localhost' | UPDATE         |
+| 'tournament_admon'@'localhost' | DELETE         |
+| 'volunteer_helper'@'localhost' | SELECT         |
++--------------------------------+----------------+
+6 rows in set (0.00 sec)
+
+mysql> revoke select on circuit_break.* from 'broadcast_crew'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> grant select (PlayerID, Gramertag, Wins) on circuit_break.Player to 'broadcast_crew'@'localhost';
+ERROR 1054 (42S22): Unknown column 'Gramertag' in 'Player'
+mysql> GRANT SELECT (PlayerID, Gamertag, Wins) ON circuit_break.Player TO 'broadcast_crew'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SHOW GRANTS FOR 'broadcast_crew'@'localhost';
++-----------------------------------------------------------------------------------------------------------+
+| Grants for broadcast_crew@localhost                                                                       |
++-----------------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `broadcast_crew`@`localhost`                                                        |
+| GRANT SELECT (`Gamertag`, `PlayerID`, `Wins`) ON `circuit_break`.`Player` TO `broadcast_crew`@`localhost` |
++-----------------------------------------------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> create role 'score_reader';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> grant select (Gamertag, Wins) on circuit_break.Player to 'score_reader';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> revoke select on circuit_break.* from 'volunteer_helper'@'localhost';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> grant 'score_reader' to 'volunteer_helper'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> set default role 'score_reader' to 'volunteer_helper'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> show grants for 'volunteer_helper'@'localhost';
++------------------------------------------------------------+
+| Grants for volunteer_helper@localhost                      |
++------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `volunteer_helper`@`localhost`       |
+| GRANT `score_reader`@`%` TO `volunteer_helper`@`localhost` |
++------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> show grants for 'volunteer_helper'@'localhost' using 'score_reader';
++-------------------------------------------------------------------------------------------------+
+| Grants for volunteer_helper@localhost                                                           |
++-------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `volunteer_helper`@`localhost`                                            |
+| GRANT SELECT (`Gamertag`, `Wins`) ON `circuit_break`.`Player` TO `volunteer_helper`@`localhost` |
+| GRANT `score_reader`@`%` TO `volunteer_helper`@`localhost`                                      |
++-------------------------------------------------------------------------------------------------+
+3 rows in set (0.00 sec)
+
+mysql> create user 'data_clerk'@'%' identified by 'ITEC1465database';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select User, Host from mysql.user where user = 'data_clerk';
++------------+------+
+| User       | Host |
++------------+------+
+| data_clerk | %    |
++------------+------+
+1 row in set (0.00 sec)
+
+mysql> rename user 'data_clerk'@'%' to 'data_clerk'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select User, Host from mysql.user where user = 'data_clerk';
++------------+-----------+
+| User       | Host      |
++------------+-----------+
+| data_clerk | localhost |
++------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> INSTALL COMPONENT 'file://component_validate_password';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SHOW VARIABLES LIKE 'validate_password%';
++-------------------------------------------------+--------+
+| Variable_name                                   | Value  |
++-------------------------------------------------+--------+
+| validate_password.changed_characters_percentage | 0      |
+| validate_password.check_user_name               | ON     |
+| validate_password.dictionary_file               |        |
+| validate_password.length                        | 8      |
+| validate_password.mixed_case_count              | 1      |
+| validate_password.number_count                  | 1      |
+| validate_password.policy                        | MEDIUM |
+| validate_password.special_char_count            | 1      |
++-------------------------------------------------+--------+
+8 rows in set (0.01 sec)
+
+mysql> SET GLOBAL validate_password.policy = LOW;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> show variables like 'validate_password.policy%'
+    -> ;
++--------------------------+-------+
+| Variable_name            | Value |
++--------------------------+-------+
+| validate_password.policy | LOW   |
++--------------------------+-------+
+1 row in set (0.00 sec)
+
+mysql> CREATE USER 'weak_test'@'localhost' IDENTIFIED BY 'abc123';
+ERROR 1819 (HY000): Your password does not satisfy the current policy requirements
+mysql> CREATE USER 'weak_test'@'localhost' IDENTIFIED BY 'ITEC1465database';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select * from Player where Gametag = 'BlitNova';
+ERROR 1054 (42S22): Unknown column 'Gametag' in 'where clause'
+mysql> select * from Player where Gametag = 'BlitzNova';
+ERROR 1054 (42S22): Unknown column 'Gametag' in 'where clause'
+mysql> select * from Player where Gamertag = 'BlitzNova';
++----------+-----------+---------------+---------------------------+------+
+| PlayerID | Gamertag  | RealName      | Email                     | Wins |
++----------+-----------+---------------+---------------------------+------+
+|        1 | BlitzNova | Jordan Fields | jordan.fields@example.com |   14 |
++----------+-----------+---------------+---------------------------+------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM Player WHERE Gamertag = 'x' OR '1'='1';
++----------+-------------+---------------+---------------------------+------+
+| PlayerID | Gamertag    | RealName      | Email                     | Wins |
++----------+-------------+---------------+---------------------------+------+
+|        1 | BlitzNova   | Jordan Fields | jordan.fields@example.com |   14 |
+|        2 | ShadowRelay | Casey Nunez   | casey.nunez@example.com   |    9 |
+|        3 | PixelStorm  | Amara Odom    | amara.odom@example.com    |   21 |
++----------+-------------+---------------+---------------------------+------+
+3 rows in set (0.00 sec)
+
+mysql> SET @tag = 'x'' OR ''1''=''1';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> PREPARE safe_lookup FROM 'SELECT Gamertag, Wins FROM Player WHERE Gamertag = ?';
+Query OK, 0 rows affected (0.01 sec)
+Statement prepared
+
+mysql> EXECUTE safe_lookup USING @tag;
+Empty set (0.00 sec)
+
+mysql> DEALLOCATE PREPARE safe_lookup;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT * FROM Player WHERE Gamertag = 'x' OR '1'='1';
++----------+-------------+---------------+---------------------------+------+
+| PlayerID | Gamertag    | RealName      | Email                     | Wins |
++----------+-------------+---------------+---------------------------+------+
+|        1 | BlitzNova   | Jordan Fields | jordan.fields@example.com |   14 |
+|        2 | ShadowRelay | Casey Nunez   | casey.nunez@example.com   |    9 |
+|        3 | PixelStorm  | Amara Odom    | amara.odom@example.com    |   21 |
++----------+-------------+---------------+---------------------------+------+
+3 rows in set (0.00 sec)
+
+mysql> DROP USER 'data_clerk'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> DROP USER 'weak_test'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> DROP ROLE 'score_reader';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> UNINSTALL COMPONENT 'file://component_validate_password';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> notee;
