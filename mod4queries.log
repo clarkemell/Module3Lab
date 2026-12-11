@@ -137,3 +137,58 @@ mysql> select * from TradeIn where CustomerName = 'Maya Chen';
 1 row in set (0.00 sec)
 
 mysql> notee;
+mysql> DELETE FROM Game
+    -> WHERE Title = 'Chrono Trigger';
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`retro_replay`.`TradeIn`, CONSTRAINT `TradeIn_ibfk_1` FOREIGN KEY (`GameID`) REFERENCES `Game` (`GameID`))
+mysql> SELECT * FROM Game WHERE Title = 'Chrono Trigger';
++--------+----------------+-------+-------+-----------+
+| GameID | Title          | Genre | Price | ConsoleID |
++--------+----------------+-------+-------+-----------+
+|      1 | Chrono Trigger | RPG   | 35.00 |         1 |
++--------+----------------+-------+-------+-----------+
+1 row in set (0.00 sec)
+
+mysql> update TradeIn
+    -> set CreditAmount = CreditAmount + 2
+    -> where TradeInID = 2;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from TradeIn;
++-----------+--------+--------------+-------------+--------------+
+| TradeInID | GameID | CustomerName | TradeInDate | CreditAmount |
++-----------+--------+--------------+-------------+--------------+
+|         1 |      1 | Maya Chen    | 2026-08-01  |        17.00 |
+|         2 |      4 | Devon Brooks | 2026-08-03  |        12.00 |
++-----------+--------+--------------+-------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> insert into TradeIn (GameID, CustomerName, TradeInDate, CreditAmount)
+    -> values
+    -> (7,'Tina Belcher', '2026-08-10', 12.50);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from TradeIn;
++-----------+--------+--------------+-------------+--------------+
+| TradeInID | GameID | CustomerName | TradeInDate | CreditAmount |
++-----------+--------+--------------+-------------+--------------+
+|         1 |      1 | Maya Chen    | 2026-08-01  |        17.00 |
+|         2 |      4 | Devon Brooks | 2026-08-03  |        12.00 |
+|         4 |      7 | Tina Belcher | 2026-08-10  |        12.50 |
++-----------+--------+--------------+-------------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> delete from TradeIn
+    -> where TradeInID = 4;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from TradeIn;
++-----------+--------+--------------+-------------+--------------+
+| TradeInID | GameID | CustomerName | TradeInDate | CreditAmount |
++-----------+--------+--------------+-------------+--------------+
+|         1 |      1 | Maya Chen    | 2026-08-01  |        17.00 |
+|         2 |      4 | Devon Brooks | 2026-08-03  |        12.00 |
++-----------+--------+--------------+-------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> notee;

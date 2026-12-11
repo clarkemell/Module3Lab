@@ -345,3 +345,27 @@ mysql> UNINSTALL COMPONENT 'file://component_validate_password';
 Query OK, 0 rows affected (0.01 sec)
 
 mysql> notee;
+mysql>  RENAME USER 'tournament_admon'@'localhost' TO 'tournament_admin'@'localhost';
+ERROR 1396 (HY000): Operation RENAME USER failed for 'tournament_admon'@'localhost'
+mysql>  RENAME USER 'tournament_admin'@'localhost' TO 'tournament_admin'@'localhost';
+ERROR 1396 (HY000): Operation RENAME USER failed for 'tournament_admin'@'localhost'
+mysql> SELECT User, Host FROM mysql.user WHERE User IN ('broadcast_crew', 'tournament_admin', 'volunteer_helper');
++------------------+-----------+
+| User             | Host      |
++------------------+-----------+
+| broadcast_crew   | localhost |
+| tournament_admin | localhost |
+| volunteer_helper | localhost |
++------------------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> SHOW GRANTS FOR 'tournament_admin'@'localhost';
++---------------------------------------------------------------------------------------------+
+| Grants for tournament_admin@localhost                                                       |
++---------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `tournament_admin`@`localhost`                                        |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `circuit_break`.* TO `tournament_admin`@`localhost` |
++---------------------------------------------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> notee;
